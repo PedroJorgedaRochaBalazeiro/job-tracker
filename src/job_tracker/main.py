@@ -6,11 +6,13 @@ from pydantic import BaseModel
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from job_tracker.applications import router as applications_router
 from job_tracker.db import get_engine
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="job-tracker", version="0.1.0")
+app.include_router(applications_router)
 
 
 class Health(BaseModel):

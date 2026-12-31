@@ -1,5 +1,6 @@
 from alembic import context
 
+from job_tracker import models  # noqa: F401 - regista as tabelas
 from job_tracker.config import get_settings
 from job_tracker.db import Base, build_engine
 

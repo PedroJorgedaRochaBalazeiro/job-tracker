@@ -12,6 +12,7 @@ API para gerir candidaturas a emprego (FastAPI, SQLAlchemy 2 síncrono, Alembic,
 - Código em inglês; mensagens ao utilizador e documentação em português.
 - Endpoints síncronos, com a sessão injetada por `SessionDep`.
 - Cada alteração ao modelo traz uma migração revista à mão.
+- As mudanças de estado permitidas estão em `TRANSITIONS` (`models.py`) e passam sempre por `POST /applications/{id}/status`, que grava o histórico.
 
 ## Cuidados
 - Repositório público: sem segredos nem candidaturas reais em testes ou exemplos.

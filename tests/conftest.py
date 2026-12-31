@@ -45,3 +45,5 @@ def client(engine: Engine) -> Iterator[TestClient]:
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
+    with engine.begin() as connection:
+        connection.execute(text("TRUNCATE applications RESTART IDENTITY CASCADE"))
