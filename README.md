@@ -20,6 +20,29 @@ A documentação interativa fica em <http://127.0.0.1:8000/docs>.
 
 O `dev-db.ps1` cria uma base de dados só para este projeto, na porta 5433, com uma password aleatória guardada em `.env`. Para a parar: `scripts\dev-db.ps1 stop`. Noutro sistema, usa um PostgreSQL à tua escolha e cria o `.env` a partir de `.env.example`.
 
+## API
+
+| Pedido | O que faz |
+|---|---|
+| `POST /applications` | Cria uma candidatura, no estado `saved` |
+| `GET /applications` | Lista, com `status`, `limit` e `offset` |
+| `GET`, `PATCH`, `DELETE /applications/{id}` | Vê, edita ou apaga |
+| `POST /applications/{id}/status` | Muda de estado |
+| `GET /applications/{id}/history` | Mostra o histórico de estados |
+
+```mermaid
+stateDiagram-v2
+    [*] --> saved
+    saved --> applied
+    applied --> interview
+    interview --> offer
+    offer --> accepted
+```
+
+De qualquer estado em aberto também se pode passar a `rejected` ou `withdrawn`. As mudanças inválidas devolvem 409.
+
+> A API ainda não tem login: usa-a só no teu computador.
+
 ## Verificar
 
 ```powershell
